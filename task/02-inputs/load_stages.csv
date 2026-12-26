@@ -1,0 +1,13 @@
+stage,label,attempt,ms
+locate,定位,1,300
+locate,定位,2,380
+locate,定位,3,460
+pull,拉取,1,3460
+pull,拉取,2,3280
+pull,拉取,3,3120
+merge,合并,1,1040
+merge,合并,2,1300
+merge,合并,3,1040
+write,落盘,1,1900
+write,落盘,2,1900
+write,落盘,3,1820

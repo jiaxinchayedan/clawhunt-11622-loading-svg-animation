@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>离线数据集装载进度 · 加载动画 · Visual Coding SVG 与动画 · 中等</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="sheet">
+    <header class="masthead">
+      <h1 class="masthead-title">离线数据集装载</h1>
+      <p class="masthead-lede">四段按各自的中位耗时依次填满，百分比跟着累计时长走</p>
+    </header>
+
+    <div class="plate" id="plate">
+      <svg class="plate-svg" id="plate-svg" viewBox="0 0 1120 450" role="img"
+           aria-label="离线数据集装载进度：左侧环形描边，右侧阶段清单，下方四段阶段条">
+        <g id="dial"></g>
+        <g id="meters">
+          <text id="meters-pct" class="meters-pct" x="330" y="178"></text>
+          <text id="meters-now" class="meters-now" x="330" y="214"></text>
+          <text id="meters-count" class="meters-count" x="330" y="238"></text>
+          <text id="meters-clock" class="meters-clock" x="330" y="262"></text>
+        </g>
+        <g id="ledger"></g>
+        <g id="span"></g>
+        <g id="scale"></g>
+      </svg>
+
+      <div class="glance" id="glance" role="tooltip" hidden>
+        <p class="glance-head">
+          <span class="glance-name" id="glance-name"></span>
+          <span class="glance-share" id="glance-share"></span>
+        </p>
+        <p class="glance-line" id="glance-median"></p>
+        <p class="glance-line" id="glance-samples"></p>
+      </div>
+    </div>
+
+    <div class="console" id="console">
+      <button class="console-btn" id="console-run" type="button">播放</button>
+      <button class="console-btn" id="console-hold" type="button">暂停</button>
+      <button class="console-btn" id="console-zero" type="button">重置</button>
+      <p class="console-note" id="console-note" aria-live="polite">已暂停</p>
+      <p class="console-hint">把鼠标移到阶段段上（或按 Tab 聚焦），可看这一段的耗时与三次采样</p>
+    </div>
+
+    <footer class="colophon">耗时数值由 tools/seedstages.py 以固定种子 20261225 合成，不代表任何真实接口的耗时。</footer>
+  </main>
+
+  <script src="src/ringloader.js"></script>
+  <script src="src/stagebar.js"></script>
+  <script src="src/pauseframe.js"></script>
+</body>
+</html>

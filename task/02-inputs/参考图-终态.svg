@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="640" viewBox="0 0 1120 640" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title>终态参考图：离线数据集装载进度（自绘）</title>
+  <desc>自绘终态：环形描边闭合、百分比 100%、定位、拉取、合并、落盘四段阶段条全部填满并打勾。</desc>
+  <rect x="0" y="0" width="1120" height="640" fill="#0F1418"/>
+  <!-- 页眉 -->
+  <text x="0" y="30" font-size="22" font-weight="600" fill="#E6EDF2">离线数据集装载</text>
+  <text x="0" y="54" font-size="14" fill="#9FB0BD">四段按各自的中位耗时依次填满，百分比跟着累计时长走</text>
+  <!-- 图形区：与页面同一套坐标，整体下移 70 -->
+  <g transform="translate(0 70)">
+    <!-- 环形：轨道 + 闭合描边 + 12 点方向的游标 -->
+    <circle id="ring-track" cx="176" cy="168" r="100" fill="none" stroke="#2B3640" stroke-width="16"/>
+    <path id="ring-arc" d="M 176 68 A 100 100 0 1 1 176 268 A 100 100 0 1 1 176 68" fill="none" stroke="#4CC9A6" stroke-width="16"/>
+    <circle id="ring-head-dot" cx="176" cy="68" r="5" fill="#E6EDF2" stroke="#0F1418" stroke-width="2"/>
+    <!-- 读数区 -->
+    <text x="330" y="178" font-size="68" font-weight="600" fill="#E6EDF2">100%</text>
+    <text x="330" y="214" font-size="20" fill="#9FB0BD">装载完成</text>
+    <text x="330" y="238" font-size="13" fill="#7F909F">共 4 段全部完成</text>
+    <text x="330" y="262" font-size="13" fill="#9FB0BD">累计 6600 ms / 6600 ms</text>
+    <!-- 阶段清单：四行全部打勾，左侧标记退到淡色 -->
+    <rect x="640" y="85" width="3" height="34" rx="1.5" fill="#4CC9A6" opacity="0.45"/>
+    <path d="M654 103.4 L656.8 106.2 L662.2 100" fill="none" stroke="#4CC9A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="676" y="108" font-size="15" font-weight="500" fill="#E6EDF2">定位</text>
+    <text x="860" y="108" font-size="13" fill="#9FB0BD">380 ms</text>
+    <text x="1084" y="108" font-size="13" fill="#7F909F" text-anchor="end">5.8%</text>
+    <rect x="640" y="129" width="3" height="34" rx="1.5" fill="#4CC9A6" opacity="0.45"/>
+    <path d="M654 147.4 L656.8 150.2 L662.2 144" fill="none" stroke="#4CC9A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="676" y="152" font-size="15" font-weight="500" fill="#E6EDF2">拉取</text>
+    <text x="860" y="152" font-size="13" fill="#9FB0BD">3280 ms</text>
+    <text x="1084" y="152" font-size="13" fill="#7F909F" text-anchor="end">49.7%</text>
+    <rect x="640" y="173" width="3" height="34" rx="1.5" fill="#4CC9A6" opacity="0.45"/>
+    <path d="M654 191.4 L656.8 194.2 L662.2 188" fill="none" stroke="#4CC9A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="676" y="196" font-size="15" font-weight="500" fill="#E6EDF2">合并</text>
+    <text x="860" y="196" font-size="13" fill="#9FB0BD">1040 ms</text>
+    <text x="1084" y="196" font-size="13" fill="#7F909F" text-anchor="end">15.8%</text>
+    <rect x="640" y="217" width="3" height="34" rx="1.5" fill="#4CC9A6" opacity="0.45"/>
+    <path d="M654 235.4 L656.8 238.2 L662.2 232" fill="none" stroke="#4CC9A6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="676" y="240" font-size="15" font-weight="500" fill="#E6EDF2">落盘</text>
+    <text x="860" y="240" font-size="13" fill="#9FB0BD">1900 ms</text>
+    <text x="1084" y="240" font-size="13" fill="#7F909F" text-anchor="end">28.8%</text>
+    <!-- 阶段条：四段全部填满（条宽按中位耗时占比，段间留缝 8） -->
+    <rect class="bar-track" data-stage="locate" x="36" y="392" width="58.96" height="14" rx="2" fill="#4CC9A6"/>
+    <rect class="bar-track" data-stage="pull" x="102.96" y="392" width="508.90" height="14" rx="2" fill="#4CC9A6"/>
+    <rect class="bar-track" data-stage="merge" x="619.85" y="392" width="161.36" height="14" rx="2" fill="#4CC9A6"/>
+    <rect class="bar-track" data-stage="write" x="789.21" y="392" width="294.79" height="14" rx="2" fill="#4CC9A6"/>
+    <!-- 累计毫秒刻度 -->
+    <line x1="36" y1="412" x2="36" y2="418" stroke="#263039" stroke-width="1"/>
+    <line x1="102.96" y1="412" x2="102.96" y2="418" stroke="#263039" stroke-width="1"/>
+    <line x1="619.85" y1="412" x2="619.85" y2="418" stroke="#263039" stroke-width="1"/>
+    <line x1="789.21" y1="412" x2="789.21" y2="418" stroke="#263039" stroke-width="1"/>
+    <line x1="1084" y1="412" x2="1084" y2="418" stroke="#263039" stroke-width="1"/>
+    <text x="36" y="432" font-size="12" fill="#7F909F">0 ms</text>
+    <text x="102.96" y="432" font-size="12" fill="#7F909F">380 ms</text>
+    <text x="619.85" y="432" font-size="12" fill="#7F909F">3660 ms</text>
+    <text x="789.21" y="432" font-size="12" fill="#7F909F">4700 ms</text>
+    <text x="1084" y="432" font-size="12" fill="#7F909F" text-anchor="end">6600 ms</text>
+  </g>
+  <!-- 控件区：播完停在终态，播放可用、暂停不可用 -->
+  <rect x="0.5" y="539.5" width="69" height="35" rx="6" fill="#161D24" stroke="#263039"/>
+  <text x="35" y="562" text-anchor="middle" font-size="14" fill="#E6EDF2">播放</text>
+  <rect x="81.5" y="539.5" width="69" height="35" rx="6" fill="#161D24" stroke="#263039"/>
+  <text x="116" y="562" text-anchor="middle" font-size="14" fill="#7F909F">暂停</text>
+  <rect x="162.5" y="539.5" width="69" height="35" rx="6" fill="#161D24" stroke="#263039"/>
+  <text x="197" y="562" text-anchor="middle" font-size="14" fill="#E6EDF2">重置</text>
+  <text x="246" y="562" font-size="14" fill="#9FB0BD">已播完</text>
+  <text x="1120" y="562" font-size="13" fill="#7F909F" text-anchor="end">悬停或用 Tab 聚焦阶段段，可查看该阶段的耗时</text>
+  <text x="0" y="606" font-size="12" fill="#7F909F">耗时数据由 tools/seedstages.py 合成（种子 20261225），不是真实接口耗时。</text>
+</svg>

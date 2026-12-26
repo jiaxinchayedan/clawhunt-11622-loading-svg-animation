@@ -1,0 +1,301 @@
+/*
+ * 11622 · 离线数据集装载进度 —— 样式表
+ * 深色平底、单一强调色；强调色只给「进行中」与「已完成」。
+ * 字体用系统字体栈，不加载任何字体文件，样式表里没有 @font-face 与 url()。
+ */
+
+:root {
+  --paper: #0F1418;   /* 页面底色 */
+  --slab: #161D24;    /* 面板底色 */
+  --edge: #263039;    /* 细线色 */
+  --rail: #2B3640;    /* 轨道色 */
+  --mint: #4CC9A6;    /* 强调色 */
+  --ink: #E6EDF2;     /* 文字色 */
+  --ink-2: #9FB0BD;   /* 次要文字色 */
+  --ink-3: #7F909F;   /* 弱文字色 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* 1280 宽时内容宽 1120；1024 宽时两侧各留 24px，图形整体按比例缩小 */
+.sheet {
+  width: min(1120px, calc(100% - 48px));
+  margin: auto;
+  padding: 26px 0 22px;
+}
+
+.masthead {
+  margin-bottom: 16px;
+}
+
+.masthead-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.masthead-lede {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+/* ---------- 图形区 ---------- */
+
+.plate {
+  position: relative;
+}
+
+.plate-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.plate-svg text {
+  font-family: inherit;
+}
+
+/* 环形：轨道圆 + 进度描边 + 游标 */
+.dial-rail {
+  fill: none;
+  stroke: var(--rail);
+}
+
+.dial-sweep {
+  fill: none;
+  stroke: var(--mint);
+  stroke-linecap: butt;
+}
+
+.dial-dot {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2px;
+}
+
+/* 读数区 */
+.meters-pct {
+  font-size: 68px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.meters-now {
+  font-size: 20px;
+  fill: var(--ink-2);
+}
+
+.meters-count {
+  font-size: 13px;
+  fill: var(--ink-3);
+}
+
+.meters-clock {
+  font-size: 13px;
+  fill: var(--ink-2);
+}
+
+/* 阶段清单：四行，状态图标随 data-state 切换 */
+.ledger-mark {
+  fill: var(--mint);
+  opacity: 0;
+}
+
+.ledger-row[data-state="live"] .ledger-mark {
+  opacity: 1;
+}
+
+.ledger-row[data-state="done"] .ledger-mark {
+  opacity: 0.45;
+}
+
+.ledger-flag-todo,
+.ledger-flag-live,
+.ledger-flag-done {
+  display: none;
+}
+
+.ledger-flag-todo {
+  fill: none;
+  stroke: var(--rail);
+  stroke-width: 2px;
+}
+
+.ledger-flag-live {
+  fill: var(--mint);
+}
+
+.ledger-flag-done {
+  fill: none;
+  stroke: var(--mint);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ledger-row[data-state="todo"] .ledger-flag-todo,
+.ledger-row[data-state="live"] .ledger-flag-live,
+.ledger-row[data-state="done"] .ledger-flag-done {
+  display: inline;
+}
+
+.ledger-name {
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--ink);
+}
+
+.ledger-median {
+  font-size: 13px;
+  fill: var(--ink-2);
+}
+
+.ledger-share {
+  font-size: 13px;
+  fill: var(--ink-3);
+  text-anchor: end;
+}
+
+/* 阶段条：四段轨道 + 四段填充 + 条下方的累计毫秒刻度 */
+.span-rail {
+  fill: var(--rail);
+}
+
+.span-fill {
+  fill: var(--mint);
+}
+
+.span-tick {
+  stroke: var(--edge);
+  stroke-width: 1px;
+}
+
+.span-tick-label {
+  font-size: 12px;
+  fill: var(--ink-3);
+}
+
+/* 悬停热区：与阶段段同大，叠在阶段条上 */
+.span-probe {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.span-probe:hover,
+.span-probe:focus-visible {
+  background: rgba(230, 237, 242, 0.08);
+  outline: 1px solid var(--ink-3);
+}
+
+/* ---------- 提示框 ---------- */
+
+.glance {
+  position: absolute;
+  z-index: 2;
+  width: 248px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--slab);
+  font-size: 13px;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.glance[hidden] {
+  display: none;
+}
+
+.glance-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0 0 4px;
+}
+
+.glance-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.glance-share {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.glance-line {
+  margin: 0;
+  color: var(--ink-2);
+}
+
+/* ---------- 控件区 ---------- */
+
+.console {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.console-btn {
+  height: 35px;
+  min-width: 69px;
+  padding: 0 18px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: var(--slab);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.console-btn:disabled {
+  color: var(--ink-3);
+  cursor: default;
+}
+
+.console-btn:not(:disabled):hover {
+  border-color: var(--ink-3);
+}
+
+.console-note {
+  margin: 0 0 0 4px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.console-hint {
+  margin: 0 0 0 auto;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.colophon {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--ink-3);
+}
